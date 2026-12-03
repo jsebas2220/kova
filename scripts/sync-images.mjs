@@ -76,6 +76,7 @@ const GENERIC = new Set(
   "foto fotos portada principal ugc expectativa detalle detalles lateral frente frontal trasera posterior suela caja vista general img image imagen dsc whatsapp final copia copy editada edit".split(" ")
 );
 
+const TEASER = new Set(["expectativa", "proximamente", "teaser"]);
 const natural = (a, b) => a.localeCompare(b, undefined, { numeric: true, sensitivity: "base" });
 const isDir = (p) => existsSync(p) && statSync(p).isDirectory();
 // "BrahamaCuero" -> "Brahama Cuero"
@@ -99,12 +100,19 @@ function colorOf(file, ignore) {
   return null;
 }
 
+function defaultReference(brand, version) {
+  const b = words(brand);
+  let v = words(version);
+  if (b.length && b.every((w, i) => v[i] === w)) v = v.slice(b.length);
+  return [...b, ...v].join("-").toUpperCase();
+}
+
 function template(brand, version) {
   return {
     _ayuda:
       "Edita los datos y guarda. Con 'npm run dev' encendido la tienda se actualiza sola. precio: en pesos, sin puntos. precioAntes: 0 si no tiene descuento. genero: hombre | mujer | unisex. publicado: false lo oculta. El producto solo se publica cuando tiene precio.",
     nombre: title(version),
-    referencia: `${brand}-${version}`.toUpperCase().replace(/[^A-Z0-9]+/g, "-").replace(/^-|-$/g, ""),
+    referencia: defaultReference(brand, version),
     precio: 0,
     precioAntes: 0,
     genero: "hombre",
@@ -156,6 +164,7 @@ export async function sync({ quiet = false } = {}) {
   running = true;
   const manifest = {};
   const warnings = [];
+  const notes = [];
   const expected = new Set();
   let photos = 0;
   let products = 0;
@@ -166,9 +175,12 @@ export async function sync({ quiet = false } = {}) {
     for (const version of readdirSync(brandPath).sort(natural)) {
       const dir = join(brandPath, version);
       if (!isDir(dir)) continue;
-      const files = readdirSync(dir).filter((f) => EXT.has(extname(f).toLowerCase())).sort(natural);
-      if (!files.length) continue;
       const where = `${brand}/${version}`;
+      // Las fotos de expectativa ("Próximamente") no van en la galería de un producto a la venta.
+      const all = readdirSync(dir).filter((f) => EXT.has(extname(f).toLowerCase())).sort(natural);
+      const files = all.filter((f) => !words(f).some((w) => TEASER.has(w)));
+      for (const f of all) if (!files.includes(f)) notes.push(`${where}/${f}: foto de expectativa, no se muestra en la galería del producto.`);
+      if (!files.length) continue;
 
       // producto.json
       const jsonPath = join(dir, "producto.json");
@@ -186,7 +198,7 @@ export async function sync({ quiet = false } = {}) {
         }
       }
 
-      const reference = String(info?.referencia || template(brand, version).referencia).trim().toUpperCase();
+      const reference = String(info?.referencia || defaultReference(brand, version)).trim().toUpperCase();
       if (manifest[reference]) {
         warnings.push(`La referencia ${reference} está repetida (${where} y ${manifest[reference].folder}); se omite ${where}.`);
         continue;
@@ -267,6 +279,7 @@ export async function sync({ quiet = false } = {}) {
   const json = JSON.stringify(manifest, null, 2) + "\n";
   if (!existsSync(OUT) || readFileSync(OUT, "utf8") !== json) writeFileSync(OUT, json);
   if (!quiet || warnings.length) console.log(`[catálogo] ${Object.keys(manifest).length} carpetas, ${products} productos publicados, ${photos} fotos`);
+  for (const n of notes) console.log(`[catálogo] ${n}`);
   for (const w of warnings) console.warn(`[catálogo] ${w}`);
 
   running = false;

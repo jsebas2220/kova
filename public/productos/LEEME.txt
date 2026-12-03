@@ -22,6 +22,7 @@ AGREGAR UNA VERSIÓN NUEVA
    Cada color encontrado se vuelve una opción de color del producto, y al elegirlo se muestra su foto.
    Varias fotos del mismo color: AZUL 1, AZUL 2, AZUL 3...
    Fotos sin color en el nombre (ej. "portada.jpg") se muestran como fotos generales.
+   Fotos con "Expectativa" o "Proximamente" en el nombre NO se muestran en la galería del producto.
 3. Se crea solo un archivo producto.json. Ábrelo y completa como mínimo el "precio" (en pesos, sin puntos).
    El producto aparece en la tienda cuando tiene precio.
 

@@ -1,0 +1,18 @@
+{
+  "_ayuda": "Edita los datos y guarda. Con 'npm run dev' encendido la tienda se actualiza sola. precio: en pesos, sin puntos. precioAntes: 0 si no tiene descuento. genero: hombre | mujer | unisex. publicado: false lo oculta. El producto solo se publica cuando tiene precio.",
+  "nombre": "Tenis Mind 002",
+  "referencia": "NIKE-MIND-002",
+  "precio": 229900,
+  "precioAntes": 0,
+  "genero": "unisex",
+  "tipo": "tenis",
+  "categorias": ["calzado-lifestyle", "calzado-urbano"],
+  "colecciones": ["nueva", "tendencias", "urbana"],
+  "tallas": ["36", "37", "38", "39", "40", "41", "42", "43"],
+  "unidadesPorTallaYColor": 5,
+  "descripcion": "Tenis de silueta ligera con capellada texturizada transpirable y suela con nodos de amortiguación que masajean la planta en cada paso. Cómodos para todo el día.",
+  "caracteristicas": ["Suela con nodos de amortiguación", "Capellada texturizada transpirable", "Muy liviano", "Cordones y lengüeta acolchada"],
+  "materiales": "Capellada textil, suela en espuma y caucho.",
+  "publicado": true,
+  "fecha": "2026-12-03"
+}

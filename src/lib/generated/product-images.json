@@ -189,5 +189,74 @@
       "stock": 5,
       "createdAt": "2026-12-03T12:00:00-05:00"
     }
+  },
+  "NIKE-MIND-002": {
+    "brand": "NIKE",
+    "folder": "NIKE/Nike_MInd_002",
+    "images": [
+      "/productos-web/nike/nike-mind-002/01-beige.webp",
+      "/productos-web/nike/nike-mind-002/02-beige.webp",
+      "/productos-web/nike/nike-mind-002/03-beige.webp",
+      "/productos-web/nike/nike-mind-002/04-blanco.webp",
+      "/productos-web/nike/nike-mind-002/05-blanco.webp",
+      "/productos-web/nike/nike-mind-002/06-gris.webp",
+      "/productos-web/nike/nike-mind-002/07-gris.webp",
+      "/productos-web/nike/nike-mind-002/08-negro.webp",
+      "/productos-web/nike/nike-mind-002/09-negro.webp"
+    ],
+    "colors": [
+      {
+        "name": "Beige",
+        "hex": "#D8C7A8"
+      },
+      {
+        "name": "Blanco",
+        "hex": "#F4F4F2"
+      },
+      {
+        "name": "Gris",
+        "hex": "#6B6E73"
+      },
+      {
+        "name": "Negro",
+        "hex": "#111111"
+      }
+    ],
+    "product": {
+      "slug": "nike-tenis-mind-002",
+      "name": "Tenis Mind 002",
+      "kind": "tenis",
+      "gender": "unisex",
+      "categories": [
+        "calzado-lifestyle",
+        "calzado-urbano"
+      ],
+      "collections": [
+        "nueva",
+        "tendencias",
+        "urbana"
+      ],
+      "description": "Tenis de silueta ligera con capellada texturizada transpirable y suela con nodos de amortiguación que masajean la planta en cada paso. Cómodos para todo el día.",
+      "features": [
+        "Suela con nodos de amortiguación",
+        "Capellada texturizada transpirable",
+        "Muy liviano",
+        "Cordones y lengüeta acolchada"
+      ],
+      "materials": "Capellada textil, suela en espuma y caucho.",
+      "price": 229900,
+      "sizes": [
+        "36",
+        "37",
+        "38",
+        "39",
+        "40",
+        "41",
+        "42",
+        "43"
+      ],
+      "stock": 5,
+      "createdAt": "2026-12-03T12:00:00-05:00"
+    }
   }
 }
