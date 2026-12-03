@@ -37,7 +37,8 @@ FOTOS
 - El orden es por nombre de archivo; la primera foto es la principal del producto.
 
 producto.json
-  nombre                  Nombre del producto (la marca se toma de la carpeta)
+  nombre                  Nombre del producto
+  marca                   Opcional. Marca que se muestra; si no está, se usa el nombre de la carpeta
   referencia              Única para cada producto (ej. CAT-CORTE-MEDIO)
   precio                  Precio de venta. 0 = no se publica todavía
   precioAntes             Precio tachado para ofertas. 0 = sin descuento

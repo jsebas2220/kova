@@ -1,0 +1,19 @@
+{
+  "_ayuda": "Edita los datos y guarda. Con 'npm run dev' encendido la tienda se actualiza sola. precio: en pesos, sin puntos. precioAntes: 0 si no tiene descuento. genero: hombre | mujer | unisex. publicado: false lo oculta. El producto solo se publica cuando tiene precio.",
+  "nombre": "Bolso Carriel Dacota",
+  "marca": "Vélez",
+  "referencia": "VELEZ-CARRIEL-DACOTA",
+  "precio": 189900,
+  "precioAntes": 0,
+  "genero": "mujer",
+  "tipo": "bolso",
+  "categorias": [],
+  "colecciones": ["nueva", "tendencias"],
+  "tallas": ["Única"],
+  "unidadesPorTallaYColor": 5,
+  "descripcion": "Bolso de mano con solapa y herrajes dorados, inspirado en el carriel. Incluye manija corta y correa larga tejida con diseño geométrico para llevarlo cruzado o al hombro.",
+  "caracteristicas": ["Solapa con cierre", "Herrajes dorados", "Manija corta de mano", "Correa larga tejida, removible", "Uso de mano, al hombro o cruzado"],
+  "materiales": "Exterior en acabado tipo cuero, correa tejida.",
+  "publicado": true,
+  "fecha": "2026-12-03"
+}

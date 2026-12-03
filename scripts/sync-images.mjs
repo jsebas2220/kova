@@ -17,6 +17,7 @@ import { readdirSync, statSync, writeFileSync, readFileSync, mkdirSync, existsSy
 import { join, extname, relative, sep } from "node:path";
 import { spawn } from "node:child_process";
 import { fileURLToPath } from "node:url";
+import { createHash } from "node:crypto";
 import sharp from "sharp";
 
 const CWD = process.cwd();
@@ -166,6 +167,11 @@ export async function sync({ quiet = false } = {}) {
   const warnings = [];
   const notes = [];
   const expected = new Set();
+  const CACHE = join(WEB, ".cache.json");
+  let cache = {};
+  try {
+    cache = JSON.parse(readFileSync(CACHE, "utf8"));
+  } catch {}
   let photos = 0;
   let products = 0;
 
@@ -205,7 +211,7 @@ export async function sync({ quiet = false } = {}) {
       }
 
       // fotos -> 4:5 WebP
-      const ignore = new Set([...words(brand), ...words(version), ...words(info?.nombre ?? "")]);
+      const ignore = new Set([...words(brand), ...words(version), ...words(info?.nombre ?? ""), ...words(info?.marca ?? "")]);
       const outDir = join(WEB, slug(brand), slug(reference));
       mkdirSync(outDir, { recursive: true });
       const images = [];
@@ -214,13 +220,19 @@ export async function sync({ quiet = false } = {}) {
         const color = colorOf(f, ignore);
         if (color?.unknown) warnings.push(`${where}/${f}: "${color.name}" no es un color conocido; se muestra en gris. Revisa el nombre o agrégalo en scripts/sync-images.mjs.`);
         if (color && !colors.some((c) => c.name === color.name)) colors.push({ name: color.name, hex: color.hex });
-        const name = `${String(i + 1).padStart(2, "0")}-${color ? slug(color.name) : "general"}.webp`;
+        const src = join(dir, f);
+        // La huella del original va en el nombre: si la foto cambia, cambia su dirección
+        // y ni el navegador ni el optimizador de imágenes muestran una versión vieja.
+        const st = statSync(src);
+        const key = `${where}/${f}|${Math.round(st.mtimeMs)}|${st.size}`;
+        const hash = createHash("sha1").update(key).digest("hex").slice(0, 8);
+        const name = `${String(i + 1).padStart(2, "0")}-${color ? slug(color.name) : "general"}-${hash}.webp`;
         const out = join(outDir, name);
         expected.add(out);
-        const src = join(dir, f);
-        if (!existsSync(out) || statSync(out).mtimeMs < statSync(src).mtimeMs) {
+        if (!existsSync(out) || cache[out] !== key) {
           try {
             await optimize(src, out);
+            cache[out] = key;
           } catch (e) {
             warnings.push(`${where}/${f}: no se pudo procesar (${e.message}).`);
             continue;
@@ -243,7 +255,7 @@ export async function sync({ quiet = false } = {}) {
         else {
           const compareAt = Number(info.precioAntes) || 0;
           product = {
-            slug: info.slug ? slug(String(info.slug)) : slug(`${brand} ${info.nombre || version}`),
+            slug: info.slug ? slug(String(info.slug)) : slug(`${info.marca || brand} ${info.nombre || version}`),
             name: String(info.nombre || title(version)),
             kind,
             gender,
@@ -262,12 +274,17 @@ export async function sync({ quiet = false } = {}) {
         }
       }
 
-      manifest[reference] = { brand: pretty(brand), folder: where, images, colors, product };
+      // "marca" en producto.json reemplaza el nombre de la carpeta (ej. carpeta BOLSOS, marca Vélez)
+      const shownBrand = info?.marca ? String(info.marca).trim() : pretty(brand);
+      manifest[reference] = { brand: shownBrand, folder: where, images, colors, product };
     }
   }
 
   // borra fotos optimizadas que ya no corresponden a ninguna original
-  for (const f of listFiles(WEB)) if (!expected.has(f)) rmSync(f);
+  for (const f of listFiles(WEB)) if (!expected.has(f) && f !== CACHE) rmSync(f);
+  for (const k of Object.keys(cache)) if (!expected.has(k)) delete cache[k];
+  mkdirSync(WEB, { recursive: true });
+  writeFileSync(CACHE, JSON.stringify(cache));
   const pruneEmpty = (dir) => {
     if (!isDir(dir)) return;
     for (const d of readdirSync(dir)) pruneEmpty(join(dir, d));

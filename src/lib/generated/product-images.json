@@ -3,10 +3,10 @@
     "brand": "BMW",
     "folder": "BMW/BMW-TN-001",
     "images": [
-      "/productos-web/bmw/bmw-tn-001/01-general.webp",
-      "/productos-web/bmw/bmw-tn-001/02-blanco.webp",
-      "/productos-web/bmw/bmw-tn-001/03-gris.webp",
-      "/productos-web/bmw/bmw-tn-001/04-negro.webp"
+      "/productos-web/bmw/bmw-tn-001/01-general-1af33531.webp",
+      "/productos-web/bmw/bmw-tn-001/02-blanco-f72b2a02.webp",
+      "/productos-web/bmw/bmw-tn-001/03-gris-ed3d93b7.webp",
+      "/productos-web/bmw/bmw-tn-001/04-negro-f1c3e252.webp"
     ],
     "colors": [
       {
@@ -58,18 +58,70 @@
       "createdAt": "2026-12-03T12:00:00-05:00"
     }
   },
+  "VELEZ-CARRIEL-DACOTA": {
+    "brand": "Vélez",
+    "folder": "BOLSOS/VelezCarrielDacota",
+    "images": [
+      "/productos-web/bolsos/velez-carriel-dacota/01-general-0ebafb16.webp",
+      "/productos-web/bolsos/velez-carriel-dacota/02-negro-0b9e69ae.webp",
+      "/productos-web/bolsos/velez-carriel-dacota/03-negro-f77c8769.webp",
+      "/productos-web/bolsos/velez-carriel-dacota/04-miel-7bd9862c.webp",
+      "/productos-web/bolsos/velez-carriel-dacota/05-cafe-b405ebb0.webp",
+      "/productos-web/bolsos/velez-carriel-dacota/06-cafe-8ff887f8.webp"
+    ],
+    "colors": [
+      {
+        "name": "Negro",
+        "hex": "#111111"
+      },
+      {
+        "name": "Miel",
+        "hex": "#C68E3F"
+      },
+      {
+        "name": "Café",
+        "hex": "#6F4E37"
+      }
+    ],
+    "product": {
+      "slug": "velez-bolso-carriel-dacota",
+      "name": "Bolso Carriel Dacota",
+      "kind": "bolso",
+      "gender": "mujer",
+      "categories": [],
+      "collections": [
+        "nueva",
+        "tendencias"
+      ],
+      "description": "Bolso de mano con solapa y herrajes dorados, inspirado en el carriel. Incluye manija corta y correa larga tejida con diseño geométrico para llevarlo cruzado o al hombro.",
+      "features": [
+        "Solapa con cierre",
+        "Herrajes dorados",
+        "Manija corta de mano",
+        "Correa larga tejida, removible",
+        "Uso de mano, al hombro o cruzado"
+      ],
+      "materials": "Exterior en acabado tipo cuero, correa tejida.",
+      "price": 189900,
+      "sizes": [
+        "Única"
+      ],
+      "stock": 5,
+      "createdAt": "2026-12-03T12:00:00-05:00"
+    }
+  },
   "BRAHAMA-CUERO": {
     "brand": "BRAHAMA",
     "folder": "BRAHAMA/BrahamaCuero",
     "images": [
-      "/productos-web/brahama/brahama-cuero/01-avellana.webp",
-      "/productos-web/brahama/brahama-cuero/02-avellana.webp",
-      "/productos-web/brahama/brahama-cuero/03-beige.webp",
-      "/productos-web/brahama/brahama-cuero/04-marron.webp",
-      "/productos-web/brahama/brahama-cuero/05-marron.webp",
-      "/productos-web/brahama/brahama-cuero/06-marron.webp",
-      "/productos-web/brahama/brahama-cuero/07-oro.webp",
-      "/productos-web/brahama/brahama-cuero/08-oro.webp"
+      "/productos-web/brahama/brahama-cuero/01-avellana-11eaa9f4.webp",
+      "/productos-web/brahama/brahama-cuero/02-avellana-ed6b19e0.webp",
+      "/productos-web/brahama/brahama-cuero/03-beige-994dcf42.webp",
+      "/productos-web/brahama/brahama-cuero/04-marron-42527298.webp",
+      "/productos-web/brahama/brahama-cuero/05-marron-8532a109.webp",
+      "/productos-web/brahama/brahama-cuero/06-marron-adcd6f56.webp",
+      "/productos-web/brahama/brahama-cuero/07-oro-ad90833f.webp",
+      "/productos-web/brahama/brahama-cuero/08-oro-ecb453be.webp"
     ],
     "colors": [
       {
@@ -128,11 +180,11 @@
     "brand": "CAT",
     "folder": "CAT/Corte_Medio",
     "images": [
-      "/productos-web/cat/cat-corte-medio/01-azul.webp",
-      "/productos-web/cat/cat-corte-medio/02-beige.webp",
-      "/productos-web/cat/cat-corte-medio/03-marron.webp",
-      "/productos-web/cat/cat-corte-medio/04-negro.webp",
-      "/productos-web/cat/cat-corte-medio/05-oro.webp"
+      "/productos-web/cat/cat-corte-medio/01-azul-fd1b02d6.webp",
+      "/productos-web/cat/cat-corte-medio/02-beige-5afca19e.webp",
+      "/productos-web/cat/cat-corte-medio/03-marron-5469d14c.webp",
+      "/productos-web/cat/cat-corte-medio/04-negro-ecf54a0e.webp",
+      "/productos-web/cat/cat-corte-medio/05-oro-902e4ed7.webp"
     ],
     "colors": [
       {
@@ -194,15 +246,15 @@
     "brand": "NIKE",
     "folder": "NIKE/Nike_MInd_002",
     "images": [
-      "/productos-web/nike/nike-mind-002/01-beige.webp",
-      "/productos-web/nike/nike-mind-002/02-beige.webp",
-      "/productos-web/nike/nike-mind-002/03-beige.webp",
-      "/productos-web/nike/nike-mind-002/04-blanco.webp",
-      "/productos-web/nike/nike-mind-002/05-blanco.webp",
-      "/productos-web/nike/nike-mind-002/06-gris.webp",
-      "/productos-web/nike/nike-mind-002/07-gris.webp",
-      "/productos-web/nike/nike-mind-002/08-negro.webp",
-      "/productos-web/nike/nike-mind-002/09-negro.webp"
+      "/productos-web/nike/nike-mind-002/01-beige-4731dbab.webp",
+      "/productos-web/nike/nike-mind-002/02-beige-09851ec4.webp",
+      "/productos-web/nike/nike-mind-002/03-beige-011e8dbd.webp",
+      "/productos-web/nike/nike-mind-002/04-blanco-b20cc513.webp",
+      "/productos-web/nike/nike-mind-002/05-blanco-aaef2003.webp",
+      "/productos-web/nike/nike-mind-002/06-gris-33de3f55.webp",
+      "/productos-web/nike/nike-mind-002/07-gris-fb352392.webp",
+      "/productos-web/nike/nike-mind-002/08-negro-fe1271c1.webp",
+      "/productos-web/nike/nike-mind-002/09-negro-d60b7a13.webp"
     ],
     "colors": [
       {
