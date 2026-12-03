@@ -1,0 +1,18 @@
+{
+  "_ayuda": "Edita los datos y guarda. Con 'npm run dev' encendido la tienda se actualiza sola. precio: en pesos, sin puntos. precioAntes: 0 si no tiene descuento. genero: hombre | mujer | unisex. publicado: false lo oculta. El producto solo se publica cuando tiene precio.",
+  "nombre": "Bota Cuero",
+  "referencia": "BRAHAMA-CUERO",
+  "precio": 239900,
+  "precioAntes": 0,
+  "genero": "hombre",
+  "tipo": "tenis",
+  "categorias": ["calzado-casual", "calzado-urbano"],
+  "colecciones": ["nueva", "tendencias"],
+  "tallas": ["38", "39", "40", "41", "42", "43"],
+  "unidadesPorTallaYColor": 5,
+  "descripcion": "Bota en 100% cuero con cuello acolchado y suela de tacos de alto agarre. Resistente y cómoda para el día a día, el trabajo o la ciudad.",
+  "caracteristicas": ["100% cuero", "Cuello acolchado", "Suela de tacos antideslizante", "Costuras reforzadas", "Ojales metálicos"],
+  "materiales": "Capellada en cuero, suela de caucho.",
+  "publicado": true,
+  "fecha": "2026-12-03"
+}

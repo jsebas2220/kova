@@ -58,6 +58,72 @@
       "createdAt": "2026-12-03T12:00:00-05:00"
     }
   },
+  "BRAHAMA-CUERO": {
+    "brand": "BRAHAMA",
+    "folder": "BRAHAMA/BrahamaCuero",
+    "images": [
+      "/productos-web/brahama/brahama-cuero/01-avellana.webp",
+      "/productos-web/brahama/brahama-cuero/02-avellana.webp",
+      "/productos-web/brahama/brahama-cuero/03-beige.webp",
+      "/productos-web/brahama/brahama-cuero/04-marron.webp",
+      "/productos-web/brahama/brahama-cuero/05-marron.webp",
+      "/productos-web/brahama/brahama-cuero/06-marron.webp",
+      "/productos-web/brahama/brahama-cuero/07-oro.webp",
+      "/productos-web/brahama/brahama-cuero/08-oro.webp"
+    ],
+    "colors": [
+      {
+        "name": "Avellana",
+        "hex": "#A0673A"
+      },
+      {
+        "name": "Beige",
+        "hex": "#D8C7A8"
+      },
+      {
+        "name": "Marrón",
+        "hex": "#6F4E37"
+      },
+      {
+        "name": "Oro",
+        "hex": "#D4A23A"
+      }
+    ],
+    "product": {
+      "slug": "brahama-bota-cuero",
+      "name": "Bota Cuero",
+      "kind": "tenis",
+      "gender": "hombre",
+      "categories": [
+        "calzado-casual",
+        "calzado-urbano"
+      ],
+      "collections": [
+        "nueva",
+        "tendencias"
+      ],
+      "description": "Bota en 100% cuero con cuello acolchado y suela de tacos de alto agarre. Resistente y cómoda para el día a día, el trabajo o la ciudad.",
+      "features": [
+        "100% cuero",
+        "Cuello acolchado",
+        "Suela de tacos antideslizante",
+        "Costuras reforzadas",
+        "Ojales metálicos"
+      ],
+      "materials": "Capellada en cuero, suela de caucho.",
+      "price": 239900,
+      "sizes": [
+        "38",
+        "39",
+        "40",
+        "41",
+        "42",
+        "43"
+      ],
+      "stock": 5,
+      "createdAt": "2026-12-03T12:00:00-05:00"
+    }
+  },
   "CAT-CORTE-MEDIO": {
     "brand": "CAT",
     "folder": "CAT/Corte_Medio",

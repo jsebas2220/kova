@@ -15,6 +15,8 @@
 
 import { readdirSync, statSync, writeFileSync, readFileSync, mkdirSync, existsSync, rmSync, watch } from "node:fs";
 import { join, extname, relative, sep } from "node:path";
+import { spawn } from "node:child_process";
+import { fileURLToPath } from "node:url";
 import sharp from "sharp";
 
 const CWD = process.cwd();
@@ -44,6 +46,14 @@ const COLORS = {
   cafe: ["Café", "#6F4E37"],
   camel: ["Camel", "#C19A6B"],
   miel: ["Miel", "#C68E3F"],
+  avellana: ["Avellana", "#A0673A"],
+  chocolate: ["Chocolate", "#4B2E22"],
+  tabaco: ["Tabaco", "#7A4B2A"],
+  cognac: ["Coñac", "#9A4E1F"],
+  conac: ["Coñac", "#9A4E1F"],
+  arena: ["Arena", "#C9B48E"],
+  hueso: ["Hueso", "#E9E1CF"],
+  vinotinto: ["Vinotinto", "#5E1A24"],
   oro: ["Oro", "#D4A23A"],
   dorado: ["Dorado", "#CDAA73"],
   plateado: ["Plateado", "#C0C0C0"],
@@ -68,10 +78,12 @@ const GENERIC = new Set(
 
 const natural = (a, b) => a.localeCompare(b, undefined, { numeric: true, sensitivity: "base" });
 const isDir = (p) => existsSync(p) && statSync(p).isDirectory();
-const plain = (s) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+// "BrahamaCuero" -> "Brahama Cuero"
+const uncamel = (s) => s.replace(/(\p{Ll})(\p{Lu})/gu, "$1 $2");
+const plain = (s) => uncamel(s).normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
 const slug = (s) => plain(s).replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
 const words = (s) => plain(s).split(/[^a-z0-9]+/).filter(Boolean);
-const pretty = (s) => s.replace(/[-_]+/g, " ").replace(/\s+/g, " ").trim();
+const pretty = (s) => uncamel(s).replace(/[-_]+/g, " ").replace(/\s+/g, " ").trim();
 const title = (s) => pretty(s).toLowerCase().replace(/(^|\s)\p{L}/gu, (m) => m.toUpperCase());
 const today = () => new Date().toISOString().slice(0, 10);
 
@@ -268,10 +280,25 @@ export async function sync({ quiet = false } = {}) {
 export function watchCatalog() {
   if (!isDir(ROOT)) mkdirSync(ROOT, { recursive: true });
   let t;
-  watch(ROOT, { recursive: true }, () => {
+  let busy = false;
+  let pending = false;
+  const run = () => {
     clearTimeout(t);
-    t = setTimeout(() => sync({ quiet: false }).catch((e) => console.error("[catálogo]", e)), 800);
-  });
+    // proceso nuevo en cada cambio: así siempre corre la versión actual de este script
+    t = setTimeout(() => {
+      if (busy) return void (pending = true);
+      busy = true;
+      const child = spawn(process.execPath, [fileURLToPath(import.meta.url)], { stdio: "inherit" });
+      child.on("exit", () => {
+        busy = false;
+        if (pending) {
+          pending = false;
+          run();
+        }
+      });
+    }, 800);
+  };
+  watch(ROOT, { recursive: true }, run);
   console.log("[catálogo] vigilando public/productos: los cambios se aplican solos");
 }
 
