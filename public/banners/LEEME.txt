@@ -1,0 +1,2 @@
+Coloca aquí las fotografías de campaña (banners) y pega la ruta en Admin > Banners:
+  /banners/hero-escritorio.jpg  (2400x1200)   /banners/hero-celular.jpg  (1080x1600)

@@ -1,0 +1,54 @@
+PRODUCTOS DE KOVA POR CARPETAS
+==============================
+
+Cada carpeta de VERSIÓN dentro de una MARCA se convierte en un producto de la tienda:
+
+  public/productos/
+    CAT/                          <- marca (el nombre se muestra en la tienda)
+      Corte_Medio/                <- versión = un producto
+        CAT CORTE MEDIO AZUL 1.jpg
+        CAT CORTE MEDIO AZUL 2.jpg
+        CAT CORTE MEDIO NEGRO 1.jpg
+        producto.json             <- precio, tallas, textos (se crea solo)
+      Corte_Alto/                 <- otra versión = otro producto
+        ...
+    BMW/
+      BMW-TN-001/
+        ...
+
+AGREGAR UNA VERSIÓN NUEVA
+1. Crea la carpeta dentro de la marca (o una carpeta de marca nueva) y copia las fotos.
+2. En el nombre de cada foto escribe el COLOR: "NEGRO 1.jpg", "CAT CORTE MEDIO AZUL 3.jpg", "2-blanco.webp".
+   Cada color encontrado se vuelve una opción de color del producto, y al elegirlo se muestra su foto.
+   Varias fotos del mismo color: AZUL 1, AZUL 2, AZUL 3...
+   Fotos sin color en el nombre (ej. "portada.jpg") se muestran como fotos generales.
+3. Se crea solo un archivo producto.json. Ábrelo y completa como mínimo el "precio" (en pesos, sin puntos).
+   El producto aparece en la tienda cuando tiene precio.
+
+Con "npm run dev" encendido todo se aplica solo (recarga la página). Si no, ejecuta: npm run imagenes
+"npm run build" también lo hace automáticamente.
+
+FOTOS
+- Formatos: .jpg .jpeg .png .webp .avif. Cualquier tamaño y proporción.
+- Se optimizan solas al formato de la tienda (vertical 4:5, 1080x1350, WebP) en public/productos-web/
+  (esa carpeta se genera sola: no la edites). Las fotos cuadradas u horizontales NO se recortan:
+  se completan arriba y abajo con un fondo desenfocado de la misma foto.
+- El orden es por nombre de archivo; la primera foto es la principal del producto.
+
+producto.json
+  nombre                  Nombre del producto (la marca se toma de la carpeta)
+  referencia              Única para cada producto (ej. CAT-CORTE-MEDIO)
+  precio                  Precio de venta. 0 = no se publica todavía
+  precioAntes             Precio tachado para ofertas. 0 = sin descuento
+  genero                  hombre | mujer | unisex
+  tipo                    tenis | camiseta | pantalon | sudadera | chaqueta | gorra | bolso | rinonera | mochila | accesorio
+  categorias              Extra, ej. ["calzado-casual", "calzado-urbano", "calzado-deportivo", "calzado-running", "calzado-lifestyle"]
+  colecciones             Secciones del inicio: nueva, mas-vendidos, tendencias, urbana, deportiva, recomendados, ofertas
+  tallas                  ["38","39","40"] o ["Única"]
+  unidadesPorTallaYColor  Inventario inicial de cada combinación talla/color
+  descripcion, caracteristicas, materiales
+  publicado               false = oculto
+  fecha                   Fecha de publicación (AAAA-MM-DD), ordena "Más recientes"
+
+Si al ejecutar aparece un aviso "[catálogo] ...", indica qué falta (precio, color no reconocido, error en el JSON).
+Originales sin editar de BMW: Kova/fotos-originales/.

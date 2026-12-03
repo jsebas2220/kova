@@ -1,26 +1,72 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* Identidad KOVA (tomada del logotipo oficial): negro, blanco y dorado #CDAA73 */
+@theme {
+  --color-kova-black: #000000;
+  --color-kova-ink: #111111;
+  --color-kova-gold: #cdaa73;
+  --color-kova-gold-dark: #a8874f;
+  --color-kova-sand: #f5f3ef;
+  --color-kova-line: #e5e5e5;
+  --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-display-family), ui-sans-serif, system-ui, sans-serif;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: #fff;
+  color: var(--color-kova-ink);
+  font-family: var(--font-sans);
+  -webkit-tap-highlight-color: transparent;
 }
+
+.font-display {
+  font-family: var(--font-display);
+  letter-spacing: 0.01em;
+}
+
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold uppercase tracking-wide transition-colors disabled:cursor-not-allowed disabled:opacity-50;
+}
+@utility btn-primary {
+  @apply btn bg-black text-white hover:bg-neutral-800;
+}
+@utility btn-gold {
+  @apply btn bg-kova-gold text-black hover:bg-kova-gold-dark;
+}
+@utility btn-outline {
+  @apply btn border border-neutral-300 bg-white text-black hover:border-black;
+}
+@utility btn-light {
+  @apply btn bg-white text-black hover:bg-neutral-200;
+}
+@utility btn-ghost-light {
+  @apply btn border border-white/70 text-white hover:bg-white hover:text-black;
+}
+@utility input {
+  @apply w-full rounded-lg border border-neutral-300 bg-white px-3 py-2.5 text-sm outline-none transition focus:border-black focus:ring-1 focus:ring-black;
+}
+@utility label {
+  @apply mb-1 block text-xs font-semibold uppercase tracking-wide text-neutral-600;
+}
+@utility container-k {
+  @apply mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-10;
+}
+@utility card {
+  @apply rounded-xl border border-neutral-200 bg-white;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes slideIn {
+  from { transform: translateX(100%); }
+  to { transform: none; }
+}
+
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { scrollbar-width: none; }

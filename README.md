@@ -1,36 +1,41 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# KOVA — Tienda online
 
-## Getting Started
+**Estilo en cada paso.** Tienda de moda (ropa, calzado y accesorios) para Colombia con pago **exclusivamente contraentrega**.
 
-First, run the development server:
+Stack: Next.js 16 (App Router) · React 19 · TypeScript · Tailwind CSS 4 · Zustand.
+
+> **Estado actual: modo demostración sin backend.** El catálogo, el carrito, el checkout, los pedidos y el panel admin funcionan completos, pero los datos se guardan en el navegador (localStorage). Ver [docs/ARQUITECTURA.md](docs/ARQUITECTURA.md) para conectar Supabase/PostgreSQL.
+
+## Puesta en marcha
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+cd web
+npm install
+cp .env.example .env.local   # completar credenciales (ya existe un .env.local generado)
+npm run dev                  # http://localhost:3001
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Producción local: `npm run build && npm start`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Documentación
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- [docs/ADMINISTRACION.md](docs/ADMINISTRACION.md): cómo administrar la tienda (productos, pedidos, inventario, banners, envíos, WhatsApp).
+- [docs/PUBLICACION.md](docs/PUBLICACION.md): cómo publicar en internet.
+- [docs/ARQUITECTURA.md](docs/ARQUITECTURA.md): estructura del código y plan para conectar el backend.
 
-## Learn More
+## Estructura
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```
+src/
+  app/(tienda)/      Páginas públicas: inicio, tienda, producto, carrito, checkout, pedido, cuenta, info
+  app/admin/         Panel administrativo (protegido por proxy.ts + cookie firmada)
+  app/api/admin/     Login / logout del administrador (servidor)
+  components/        UI reutilizable (layout, producto, carrito, home, catálogo, admin)
+  lib/types.ts       Modelo de datos
+  lib/store/         Capa de datos (hoy: navegador; mañana: API/Supabase)
+  lib/seed/          Catálogo y contenido inicial de demostración
+  lib/catalog.ts     Filtros, orden, búsqueda, categorías, tarifas de envío
+  lib/whatsapp.ts    Mensajes automáticos de WhatsApp
+  proxy.ts           Protección de rutas /admin
+public/brand/        Logotipo oficial
+```

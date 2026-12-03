@@ -1,0 +1,19 @@
+{
+  "_ayuda": "Edita los datos y guarda. Con 'npm run dev' encendido la tienda se actualiza sola. precio: en pesos, sin puntos. precioAntes: 0 si no tiene descuento. genero: hombre | mujer | unisex. publicado: false lo oculta. El producto solo se publica cuando tiene precio.",
+  "nombre": "Tenis Ortopédico Motorsport",
+  "referencia": "BMW-TN-001",
+  "slug": "tenis-ortopedico-bmw-motorsport",
+  "precio": 199900,
+  "precioAntes": 0,
+  "genero": "unisex",
+  "tipo": "tenis",
+  "categorias": ["calzado-urbano", "calzado-lifestyle"],
+  "colecciones": ["nueva", "tendencias", "urbana"],
+  "tallas": ["37", "38", "39", "40", "41", "42", "43"],
+  "unidadesPorTallaYColor": 5,
+  "descripcion": "Tenis de inspiración Motorsport con suela ergonómica y horma cómoda para el uso diario. Disponible en blanco, gris y negro.",
+  "caracteristicas": ["Diseño Motorsport", "Suela ergonómica antideslizante", "Capellada en malla transpirable", "Cordones y talón con tirador"],
+  "materiales": "Capellada en malla y sintético, suela de caucho.",
+  "publicado": true,
+  "fecha": "2026-12-03"
+}

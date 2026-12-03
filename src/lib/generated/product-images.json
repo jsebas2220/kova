@@ -1,0 +1,127 @@
+{
+  "BMW-TN-001": {
+    "brand": "BMW",
+    "folder": "BMW/BMW-TN-001",
+    "images": [
+      "/productos-web/bmw/bmw-tn-001/01-general.webp",
+      "/productos-web/bmw/bmw-tn-001/02-blanco.webp",
+      "/productos-web/bmw/bmw-tn-001/03-gris.webp",
+      "/productos-web/bmw/bmw-tn-001/04-negro.webp"
+    ],
+    "colors": [
+      {
+        "name": "Blanco",
+        "hex": "#F4F4F2"
+      },
+      {
+        "name": "Gris",
+        "hex": "#6B6E73"
+      },
+      {
+        "name": "Negro",
+        "hex": "#111111"
+      }
+    ],
+    "product": {
+      "slug": "tenis-ortopedico-bmw-motorsport",
+      "name": "Tenis Ortopédico Motorsport",
+      "kind": "tenis",
+      "gender": "unisex",
+      "categories": [
+        "calzado-urbano",
+        "calzado-lifestyle"
+      ],
+      "collections": [
+        "nueva",
+        "tendencias",
+        "urbana"
+      ],
+      "description": "Tenis de inspiración Motorsport con suela ergonómica y horma cómoda para el uso diario. Disponible en blanco, gris y negro.",
+      "features": [
+        "Diseño Motorsport",
+        "Suela ergonómica antideslizante",
+        "Capellada en malla transpirable",
+        "Cordones y talón con tirador"
+      ],
+      "materials": "Capellada en malla y sintético, suela de caucho.",
+      "price": 199900,
+      "sizes": [
+        "37",
+        "38",
+        "39",
+        "40",
+        "41",
+        "42",
+        "43"
+      ],
+      "stock": 5,
+      "createdAt": "2026-12-03T12:00:00-05:00"
+    }
+  },
+  "CAT-CORTE-MEDIO": {
+    "brand": "CAT",
+    "folder": "CAT/Corte_Medio",
+    "images": [
+      "/productos-web/cat/cat-corte-medio/01-azul.webp",
+      "/productos-web/cat/cat-corte-medio/02-beige.webp",
+      "/productos-web/cat/cat-corte-medio/03-marron.webp",
+      "/productos-web/cat/cat-corte-medio/04-negro.webp",
+      "/productos-web/cat/cat-corte-medio/05-oro.webp"
+    ],
+    "colors": [
+      {
+        "name": "Azul",
+        "hex": "#26345C"
+      },
+      {
+        "name": "Beige",
+        "hex": "#D8C7A8"
+      },
+      {
+        "name": "Marrón",
+        "hex": "#6F4E37"
+      },
+      {
+        "name": "Negro",
+        "hex": "#111111"
+      },
+      {
+        "name": "Oro",
+        "hex": "#D4A23A"
+      }
+    ],
+    "product": {
+      "slug": "cat-corte-medio",
+      "name": "Corte Medio",
+      "kind": "tenis",
+      "gender": "hombre",
+      "categories": [
+        "calzado-casual",
+        "calzado-urbano"
+      ],
+      "collections": [
+        "nueva",
+        "tendencias"
+      ],
+      "description": "Calzado de corte medio con suela de tacos de alto agarre y capellada tipo nobuk, resistente para el día a día y salidas al aire libre.",
+      "features": [
+        "Suela de tacos con alto agarre",
+        "Capellada tipo nobuk",
+        "Ojales metálicos",
+        "Cuello acolchado"
+      ],
+      "materials": "Capellada sintética tipo nobuk, suela de caucho.",
+      "price": 219900,
+      "sizes": [
+        "38",
+        "39",
+        "40",
+        "41",
+        "42",
+        "43"
+      ],
+      "stock": 5,
+      "createdAt": "2026-12-03T12:00:00-05:00"
+    }
+  }
+}

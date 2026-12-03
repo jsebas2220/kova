@@ -1,0 +1,18 @@
+{
+  "_ayuda": "Edita los datos y guarda. Con 'npm run dev' encendido la tienda se actualiza sola. precio: en pesos, sin puntos. precioAntes: 0 si no tiene descuento. genero: hombre | mujer | unisex. publicado: false lo oculta. El producto solo se publica cuando tiene precio.",
+  "nombre": "Corte Medio",
+  "referencia": "CAT-CORTE-MEDIO",
+  "precio": 219900,
+  "precioAntes": 0,
+  "genero": "hombre",
+  "tipo": "tenis",
+  "categorias": ["calzado-casual", "calzado-urbano"],
+  "colecciones": ["nueva", "tendencias"],
+  "tallas": ["38", "39", "40", "41", "42", "43"],
+  "unidadesPorTallaYColor": 5,
+  "descripcion": "Calzado de corte medio con suela de tacos de alto agarre y capellada tipo nobuk, resistente para el día a día y salidas al aire libre.",
+  "caracteristicas": ["Suela de tacos con alto agarre", "Capellada tipo nobuk", "Ojales metálicos", "Cuello acolchado"],
+  "materiales": "Capellada sintética tipo nobuk, suela de caucho.",
+  "publicado": true,
+  "fecha": "2026-12-03"
+}
