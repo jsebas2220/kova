@@ -1,0 +1,19 @@
+{
+  "_ayuda": "Edita los datos y guarda. Con 'npm run dev' encendido la tienda se actualiza sola. precio: en pesos, sin puntos. precioAntes: 0 si no tiene descuento. genero: hombre | mujer | unisex. publicado: false lo oculta. El producto solo se publica cuando tiene precio.",
+  "nombre": "Riñonera Cloud",
+  "marca": "On",
+  "referencia": "ON-CLOUD-RINONERA",
+  "precio": 129900,
+  "precioAntes": 0,
+  "genero": "unisex",
+  "tipo": "rinonera",
+  "categorias": [],
+  "colecciones": ["nueva", "urbana", "deportiva"],
+  "tallas": ["Única"],
+  "unidadesPorTallaYColor": 5,
+  "descripcion": "Riñonera de diseño deportivo con varios compartimientos y correa ajustable. Úsala en la cintura o cruzada al pecho para llevar lo esencial con las manos libres.",
+  "caracteristicas": ["Compartimiento principal y bolsillo frontal con cremallera", "Correa ajustable con hebilla", "Uso en la cintura o cruzada", "Detalles de contraste"],
+  "materiales": "Tela técnica resistente.",
+  "publicado": true,
+  "fecha": "2026-12-04"
+}

@@ -310,5 +310,48 @@
       "stock": 5,
       "createdAt": "2026-12-03T12:00:00-05:00"
     }
+  },
+  "ON-CLOUD-RINONERA": {
+    "brand": "On",
+    "folder": "RIÑONERA/ON CLOUD",
+    "images": [
+      "/productos-web/rinonera/on-cloud-rinonera/01-negro-de100cdd.webp",
+      "/productos-web/rinonera/on-cloud-rinonera/02-negro-54d2f075.webp",
+      "/productos-web/rinonera/on-cloud-rinonera/03-negro-8aa214c1.webp",
+      "/productos-web/rinonera/on-cloud-rinonera/04-negro-40c0e05c.webp",
+      "/productos-web/rinonera/on-cloud-rinonera/05-negro-63847a83.webp"
+    ],
+    "colors": [
+      {
+        "name": "Negro",
+        "hex": "#111111"
+      }
+    ],
+    "product": {
+      "slug": "on-rinonera-cloud",
+      "name": "Riñonera Cloud",
+      "kind": "rinonera",
+      "gender": "unisex",
+      "categories": [],
+      "collections": [
+        "nueva",
+        "urbana",
+        "deportiva"
+      ],
+      "description": "Riñonera de diseño deportivo con varios compartimientos y correa ajustable. Úsala en la cintura o cruzada al pecho para llevar lo esencial con las manos libres.",
+      "features": [
+        "Compartimiento principal y bolsillo frontal con cremallera",
+        "Correa ajustable con hebilla",
+        "Uso en la cintura o cruzada",
+        "Detalles de contraste"
+      ],
+      "materials": "Tela técnica resistente.",
+      "price": 129900,
+      "sizes": [
+        "Única"
+      ],
+      "stock": 5,
+      "createdAt": "2026-12-04T12:00:00-05:00"
+    }
   }
 }
