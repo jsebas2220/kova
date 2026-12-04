@@ -15,6 +15,7 @@
 // ============================================================================
 
 import { create } from "zustand";
+import { CONTACT_KEYS } from "../config/contact";
 import { createJSONStorage, persist } from "zustand/middleware";
 import type {
   Banner,
@@ -359,7 +360,9 @@ export const useShop = create<ShopState>()(
           const others = p.products.filter((x) => x.source !== "carpeta" && !folder.some((fp) => fp.id === x.id));
           products = [...fromFolders, ...others];
         }
-        return { ...current, ...p, products, settings: { ...current.settings, ...(p.settings ?? {}) } };
+        // WhatsApp y redes siempre vienen de config/tienda.json, no de lo guardado en el navegador.
+        const contact = Object.fromEntries(CONTACT_KEYS.map((k) => [k, current.settings[k]]));
+        return { ...current, ...p, products, settings: { ...current.settings, ...(p.settings ?? {}), ...contact } };
       },
       partialize: (s) => ({
         products: s.products,

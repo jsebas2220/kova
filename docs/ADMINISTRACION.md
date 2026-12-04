@@ -7,7 +7,7 @@ Las credenciales están en el archivo `.env.local` (`ADMIN_EMAIL` y `ADMIN_PASSW
 
 ## Primeros pasos (antes de vender)
 
-1. **Configuración > WhatsApp oficial:** escribe el número con el 57 adelante (ej. `573001234567`). Sin número, los botones de WhatsApp se ocultan.
+1. **WhatsApp y redes sociales:** se configuran en el archivo `config/tienda.json` (no en el panel), para que los vean todos los visitantes. WhatsApp: celular de 10 dígitos, con o sin 57. Facebook, X e Instagram: enlace completo con `https://`. Guarda el archivo y súbelo a GitHub; Render actualiza la tienda. Lo que quede vacío (`""`) no se muestra. El panel (Configuración) muestra los valores vigentes y un enlace para probar WhatsApp.
 2. **Envíos:** crea las tarifas reales por departamento o ciudad, con el tiempo estimado y la transportadora. Si un destino no tiene tarifa, el cliente ve “envío por confirmar”.
 3. **Productos:** reemplaza los productos marcados **DEMO** por los reales (o edítalos y desmarca “Producto de demostración”).
 4. **Banners:** sube las fotografías de campaña (computador 2400×1200 px; celular 1080×1600 px).

@@ -1,15 +1,14 @@
 import type { Banner, Carrier, ShippingRate, StoreSettings } from "../types";
+import { CONTACT } from "../config/contact";
 
 export function seedSettings(): StoreSettings {
   return {
-    // PENDIENTE: número oficial de WhatsApp de KOVA (formato 57XXXXXXXXXX).
-    // Se configura en Admin > Configuración.
-    whatsappNumber: "",
-    instagramUser: "@kova.360",
-    instagramUrl: "https://www.instagram.com/kova.360/",
-    // PENDIENTE: enlaces oficiales de Facebook y X (se configuran en Admin > Configuración).
-    facebookUrl: "",
-    xUrl: "",
+    // WhatsApp y redes: se configuran en config/tienda.json (iguales para todos los visitantes).
+    whatsappNumber: CONTACT.whatsappNumber,
+    instagramUser: CONTACT.instagramUser,
+    instagramUrl: CONTACT.instagramUrl,
+    facebookUrl: CONTACT.facebookUrl,
+    xUrl: CONTACT.xUrl,
     email: "",
     announcements: [
       { id: "a1", text: "Envíos a toda Colombia, sujetos a cobertura", active: true },
