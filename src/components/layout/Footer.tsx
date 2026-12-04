@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { Lock } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Instagram } from "./InstagramIcon";
 import { FacebookIcon, XIcon } from "./SocialIcons";
@@ -149,7 +150,19 @@ export function Footer() {
           <div className="text-xs text-white/50 lg:text-right">
             <p className="font-display text-base font-bold uppercase tracking-[0.25em] text-kova-gold">Estilo en cada paso</p>
             <p className="mt-1">Pago exclusivamente contraentrega · Envíos en Colombia según cobertura</p>
-            <p className="mt-1">© <Year /> KOVA. Todos los derechos reservados.</p>
+            <p className="mt-1">
+              © <Year /> KOVA. Todos los derechos reservados.
+              <span className="mx-2 text-white/20">·</span>
+              <Link
+                href="/admin"
+                rel="nofollow"
+                prefetch={false}
+                className="inline-flex items-center gap-1 text-white/40 underline-offset-2 hover:text-kova-gold hover:underline"
+              >
+                <Lock className="h-3 w-3" aria-hidden="true" />
+                Administrador
+              </Link>
+            </p>
           </div>
         </div>
       </div>
