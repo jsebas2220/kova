@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { Instagram } from "./InstagramIcon";
+import { FacebookIcon, XIcon } from "./SocialIcons";
 import { useShop } from "@/lib/store/shop";
 import { waGeneral } from "@/lib/whatsapp";
 import { Logo } from "./Header";
@@ -68,6 +69,28 @@ export function Footer() {
             >
               <Instagram className="h-5 w-5" />
             </a>
+            {settings.facebookUrl && (
+              <a
+                href={settings.facebookUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Facebook"
+                className="grid h-10 w-10 place-items-center rounded-full border border-white/30 hover:border-kova-gold hover:text-kova-gold"
+              >
+                <FacebookIcon className="h-5 w-5" />
+              </a>
+            )}
+            {settings.xUrl && (
+              <a
+                href={settings.xUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="X (Twitter)"
+                className="grid h-10 w-10 place-items-center rounded-full border border-white/30 hover:border-kova-gold hover:text-kova-gold"
+              >
+                <XIcon className="h-4 w-4" />
+              </a>
+            )}
             <WhatsAppLink
               text={waGeneral()}
               className="grid h-10 w-10 place-items-center rounded-full border border-white/30 hover:border-kova-gold hover:text-kova-gold"

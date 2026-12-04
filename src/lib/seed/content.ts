@@ -7,6 +7,9 @@ export function seedSettings(): StoreSettings {
     whatsappNumber: "",
     instagramUser: "@kova.360",
     instagramUrl: "https://www.instagram.com/kova.360/",
+    // PENDIENTE: enlaces oficiales de Facebook y X (se configuran en Admin > Configuración).
+    facebookUrl: "",
+    xUrl: "",
     email: "",
     announcements: [
       { id: "a1", text: "Envíos a toda Colombia, sujetos a cobertura", active: true },

@@ -121,6 +121,10 @@ export interface StoreSettings {
   whatsappNumber: string; // formato internacional sin "+", ej. 573001234567
   instagramUser: string;
   instagramUrl: string;
+  /** Enlace a la página de Facebook. Vacío = no se muestra. */
+  facebookUrl: string;
+  /** Enlace al perfil de X (Twitter). Vacío = no se muestra. */
+  xUrl: string;
   email: string;
   announcements: { id: string; text: string; active: boolean }[];
   /** Si no hay tarifa para el destino: se informa que el envío se confirma con el asesor. */

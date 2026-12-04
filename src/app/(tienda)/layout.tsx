@@ -1,7 +1,7 @@
 import { AnnouncementBar, Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { CartDrawer } from "@/components/cart/CartDrawer";
-import { WhatsAppFloat } from "@/components/layout/WhatsAppButton";
+import { SocialFloat } from "@/components/layout/SocialFloat";
 import { CartFavicon } from "@/components/layout/CartFavicon";
 import { SITE } from "@/lib/config/site";
 
@@ -30,7 +30,7 @@ export default function StoreLayout({ children }: { children: React.ReactNode })
       </main>
       <Footer />
       <CartDrawer />
-      <WhatsAppFloat />
+      <SocialFloat />
       <CartFavicon />
     </>
   );

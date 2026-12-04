@@ -94,11 +94,14 @@ export default function SettingsAdmin() {
           </form>
         </Panel>
 
-        <Panel title="Instagram">
+        <Panel title="Redes sociales">
           <div className="grid gap-3 sm:grid-cols-2">
-            <div><label className="label">Usuario</label><input className="input" value={settings.instagramUser} onChange={(e) => updateSettings({ instagramUser: e.target.value })} /></div>
-            <div><label className="label">Enlace</label><input className="input" value={settings.instagramUrl} onChange={(e) => updateSettings({ instagramUrl: e.target.value })} /></div>
+            <div><label className="label">Usuario de Instagram</label><input className="input" value={settings.instagramUser} onChange={(e) => updateSettings({ instagramUser: e.target.value })} /></div>
+            <div><label className="label">Enlace de Instagram</label><input className="input" value={settings.instagramUrl} onChange={(e) => updateSettings({ instagramUrl: e.target.value.trim() })} /></div>
+            <div><label className="label">Enlace de Facebook</label><input className="input" placeholder="https://www.facebook.com/..." value={settings.facebookUrl ?? ""} onChange={(e) => updateSettings({ facebookUrl: e.target.value.trim() })} /></div>
+            <div><label className="label">Enlace de X (Twitter)</label><input className="input" placeholder="https://x.com/..." value={settings.xUrl ?? ""} onChange={(e) => updateSettings({ xUrl: e.target.value.trim() })} /></div>
           </div>
+          <p className="mt-2 text-xs text-neutral-500">Los botones flotantes y los del pie de página solo aparecen para las redes que tengan enlace. WhatsApp se configura arriba.</p>
           <p className="label mt-4">Fotos de la sección “KOVA en tu día a día” (hasta 6)</p>
           <ImageList value={settings.instagramImages} onChange={(v) => updateSettings({ instagramImages: v })} max={6} maxSize={800} />
           <p className="mt-2 text-xs text-neutral-500">Para mostrar publicaciones reales automáticamente se requiere la API oficial de Instagram (Meta) en el backend.</p>
