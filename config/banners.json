@@ -1,0 +1,46 @@
+{
+  "_ayuda": "Banners de la página de inicio, en el orden en que aparecen. Las imágenes van en public/banners/ y aquí se escribe la ruta, ej. /banners/hero-1.jpg. Sin imagen se muestra un arte de reemplazo. visible: false lo oculta. Ver config/LEEME.txt.",
+  "principales": [
+    {
+      "titulo": "ESTILO EN CADA PASO.",
+      "subtitulo": "Descubre nuevas formas de expresar tu personalidad. Encuentra tu estilo en KOVA.",
+      "imagenEscritorio": "",
+      "imagenCelular": "",
+      "boton1": { "texto": "DESCUBRIR COLECCIÓN", "enlace": "/tienda?coleccion=nueva" },
+      "boton2": { "texto": "COMPRAR AHORA", "enlace": "/tienda" },
+      "visible": true
+    },
+    {
+      "titulo": "COMPRA AHORA Y PAGA CUANDO RECIBAS.",
+      "subtitulo": "Pago contraentrega en toda la tienda. Sin pagos anticipados.",
+      "imagenEscritorio": "",
+      "imagenCelular": "",
+      "boton1": { "texto": "VER CALZADO", "enlace": "/tienda/calzado" },
+      "boton2": { "texto": "VER OFERTAS", "enlace": "/tienda/ofertas" },
+      "visible": true
+    }
+  ],
+  "promocionales": [
+    {
+      "titulo": "TU ESTILO. TU IDENTIDAD. TU CAMINO.",
+      "subtitulo": "Moda urbana para todos los días.",
+      "imagenEscritorio": "",
+      "boton1": { "texto": "MODA URBANA", "enlace": "/tienda?coleccion=urbana" },
+      "visible": true
+    },
+    {
+      "titulo": "LA MODA CAMBIA. TU ESENCIA PERMANECE.",
+      "subtitulo": "Colección deportiva.",
+      "imagenEscritorio": "",
+      "boton1": { "texto": "VER COLECCIÓN", "enlace": "/tienda?coleccion=deportiva" },
+      "visible": true
+    },
+    {
+      "titulo": "ENCUENTRA TU ESTILO EN KOVA.",
+      "subtitulo": "Accesorios que completan tu look.",
+      "imagenEscritorio": "",
+      "boton1": { "texto": "ACCESORIOS", "enlace": "/tienda/accesorios" },
+      "visible": true
+    }
+  ]
+}

@@ -54,3 +54,18 @@ export function Toggle({ checked, onChange, label }: { checked: boolean; onChang
 export function Empty({ children }: { children: React.ReactNode }) {
   return <div className="rounded-xl border border-dashed border-neutral-300 bg-white p-10 text-center text-sm text-neutral-500">{children}</div>;
 }
+
+/** Aviso de que un dato se configura en un archivo del proyecto (igual para todos los visitantes). */
+export function FileNote({ file, children }: { file: string; children?: React.ReactNode }) {
+  return (
+    <div className="mt-4 rounded-lg bg-amber-50 p-3 text-xs text-amber-900">
+      <p>
+        <span className="font-semibold">Se cambia en </span>
+        <code className="font-mono">web/config/{file}</code>
+        <span className="font-semibold">:</span> edita, guarda y súbelo a GitHub (Render actualiza la tienda). Instrucciones en{" "}
+        <code className="font-mono">web/config/LEEME.txt</code>.
+      </p>
+      {children && <div className="mt-1">{children}</div>}
+    </div>
+  );
+}

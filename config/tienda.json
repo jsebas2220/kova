@@ -1,8 +1,19 @@
 {
-  "_ayuda": "Datos de contacto y redes de KOVA para TODOS los visitantes. Edita, guarda y sube a GitHub (Render actualiza la tienda solo). WhatsApp: celular de 10 dígitos o con 57 adelante. Deja \"\" para ocultar una red.",
+  "_ayuda": "Datos generales de KOVA para TODOS los visitantes. Edita, guarda y sube a GitHub (Render actualiza la tienda solo). Ver config/LEEME.txt.",
   "whatsapp": "",
   "instagramUsuario": "@kova.360",
   "instagram": "https://www.instagram.com/kova.360/",
   "facebook": "",
-  "x": ""
+  "x": "",
+  "correo": "",
+  "anuncios": [
+    "Envíos a toda Colombia, sujetos a cobertura",
+    "Compra fácil y segura",
+    "Paga cuando recibas tu pedido",
+    "Descubre nuestras nuevas colecciones",
+    "Promociones especiales"
+  ],
+  "pedirDocumentoEnCheckout": false,
+  "inventarioBajo": 3,
+  "mensajeEnvioSinTarifa": "El costo de envío a tu destino lo confirma un asesor de KOVA antes del despacho."
 }

@@ -1,96 +1,20 @@
 import type { Banner, Carrier, ShippingRate, StoreSettings } from "../types";
-import { CONTACT } from "../config/contact";
+import { FILE_BANNERS, FILE_CARRIERS, FILE_RATES, SETTINGS_FROM_FILE } from "../config/tienda";
 
+// Todo viene de config/tienda.json, config/banners.json y config/envios.json (ver config/LEEME.txt).
 export function seedSettings(): StoreSettings {
-  return {
-    // WhatsApp y redes: se configuran en config/tienda.json (iguales para todos los visitantes).
-    whatsappNumber: CONTACT.whatsappNumber,
-    instagramUser: CONTACT.instagramUser,
-    instagramUrl: CONTACT.instagramUrl,
-    facebookUrl: CONTACT.facebookUrl,
-    xUrl: CONTACT.xUrl,
-    email: "",
-    announcements: [
-      { id: "a1", text: "Envíos a toda Colombia, sujetos a cobertura", active: true },
-      { id: "a2", text: "Compra fácil y segura", active: true },
-      { id: "a3", text: "Paga cuando recibas tu pedido", active: true },
-      { id: "a4", text: "Descubre nuestras nuevas colecciones", active: true },
-      { id: "a5", text: "Promociones especiales", active: true },
-    ],
-    shippingFallbackMessage:
-      "El costo de envío a tu destino lo confirma un asesor de KOVA antes del despacho.",
-    lowStockThreshold: 3,
-    requireDocument: false,
-    instagramImages: [],
-  };
+  return { ...SETTINGS_FROM_FILE };
 }
 
 export function seedBanners(): Banner[] {
-  return [
-    {
-      id: "hero-1",
-      placement: "hero",
-      title: "ESTILO EN CADA PASO.",
-      subtitle:
-        "Descubre nuevas formas de expresar tu personalidad. Encuentra tu estilo en KOVA.",
-      primaryLabel: "DESCUBRIR COLECCIÓN",
-      primaryHref: "/tienda?coleccion=nueva",
-      secondaryLabel: "COMPRAR AHORA",
-      secondaryHref: "/tienda",
-      order: 0,
-      visible: true,
-    },
-    {
-      id: "hero-2",
-      placement: "hero",
-      title: "COMPRA AHORA Y PAGA CUANDO RECIBAS.",
-      subtitle: "Pago contraentrega en toda la tienda. Sin pagos anticipados.",
-      primaryLabel: "VER CALZADO",
-      primaryHref: "/tienda/calzado",
-      secondaryLabel: "VER OFERTAS",
-      secondaryHref: "/tienda/ofertas",
-      order: 1,
-      visible: true,
-    },
-    {
-      id: "promo-1",
-      placement: "promo",
-      title: "TU ESTILO. TU IDENTIDAD. TU CAMINO.",
-      subtitle: "Moda urbana para todos los días.",
-      primaryLabel: "MODA URBANA",
-      primaryHref: "/tienda?coleccion=urbana",
-      order: 0,
-      visible: true,
-    },
-    {
-      id: "promo-2",
-      placement: "promo",
-      title: "LA MODA CAMBIA. TU ESENCIA PERMANECE.",
-      subtitle: "Colección deportiva.",
-      primaryLabel: "VER COLECCIÓN",
-      primaryHref: "/tienda?coleccion=deportiva",
-      order: 1,
-      visible: true,
-    },
-    {
-      id: "promo-3",
-      placement: "promo",
-      title: "ENCUENTRA TU ESTILO EN KOVA.",
-      subtitle: "Accesorios que completan tu look.",
-      primaryLabel: "ACCESORIOS",
-      primaryHref: "/tienda/accesorios",
-      order: 2,
-      visible: true,
-    },
-  ];
+  return FILE_BANNERS.map((b) => ({ ...b }));
 }
 
-// Sin tarifas precargadas: el requerimiento prohíbe inventarlas.
-// Se crean en Admin > Envíos.
+// Sin tarifas inventadas: solo las escritas en config/envios.json.
 export function seedShippingRates(): ShippingRate[] {
-  return [];
+  return FILE_RATES.map((r) => ({ ...r }));
 }
 
 export function seedCarriers(): Carrier[] {
-  return [];
+  return FILE_CARRIERS.map((c) => ({ ...c }));
 }

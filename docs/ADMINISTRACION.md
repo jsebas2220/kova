@@ -8,11 +8,13 @@ Las credenciales están en el archivo `.env.local` (`ADMIN_EMAIL` y `ADMIN_PASSW
 ## Primeros pasos (antes de vender)
 
 1. **WhatsApp y redes sociales:** se configuran en el archivo `config/tienda.json` (no en el panel), para que los vean todos los visitantes. WhatsApp: celular de 10 dígitos, con o sin 57. Facebook, X e Instagram: enlace completo con `https://`. Guarda el archivo y súbelo a GitHub; Render actualiza la tienda. Lo que quede vacío (`""`) no se muestra. El panel (Configuración) muestra los valores vigentes y un enlace para probar WhatsApp.
-2. **Envíos:** crea las tarifas reales por departamento o ciudad, con el tiempo estimado y la transportadora. Si un destino no tiene tarifa, el cliente ve “envío por confirmar”.
+2. **Envíos:** escribe las tarifas reales por departamento o ciudad, con el tiempo estimado y la transportadora, en `config/envios.json` (hay ejemplos en `config/LEEME.txt`). Si un destino no tiene tarifa, el cliente ve “envío por confirmar”. La sección Envíos del panel muestra lo configurado y avisa si un departamento está mal escrito.
 3. **Productos:** reemplaza los productos marcados **DEMO** por los reales (o edítalos y desmarca “Producto de demostración”).
-4. **Banners:** sube las fotografías de campaña (computador 2400×1200 px; celular 1080×1600 px).
+4. **Banners:** copia las fotografías de campaña en `public/banners/` (computador 2400×1200 px; celular 1080×1600 px) y escribe su ruta y textos en `config/banners.json`.
 5. **Categorías:** sube una foto para cada tarjeta de la página principal.
-6. **Configuración > Instagram:** sube hasta 6 fotos para la sección “KOVA en tu día a día”.
+6. **Instagram:** copia hasta 6 fotos en `public/instagram/` para la sección “KOVA en tu día a día” (se recortan cuadradas solas).
+
+> **Configuración por archivos.** WhatsApp, redes, correo, anuncios, opciones del checkout, banners, envíos y fotos de Instagram se configuran en `config/` y `public/instagram/` (no en el panel), para que todos los visitantes vean lo mismo. Después de editar, sube los cambios a GitHub y Render actualiza la tienda. El panel muestra los valores vigentes.
 7. Revisa los textos legales en `src/lib/content/pages.ts`: completa los campos entre [corchetes] (razón social, NIT, correo, días para cambios).
 
 ## Productos
@@ -52,9 +54,10 @@ Crea, edita, elimina y reordena (flechas) categorías y subcategorías. La opci�
 
 ## Banners
 
-- **HERO:** carrusel principal, con título, descripción, dos botones con enlace e imágenes para computador y para celular.
-- **Publicitarios:** banners entre las secciones de la página principal.
-- Puedes cambiar el orden con las flechas y mostrar u ocultar cada banner con el interruptor.
+Se configuran en `config/banners.json`; la sección Banners del panel muestra cómo quedaron.
+- **principales:** carrusel principal, con título, descripción, dos botones con enlace e imágenes para computador y para celular.
+- **promocionales:** bloques entre las secciones de la página principal.
+- El orden del archivo es el orden en la página; `"visible": false` oculta un banner.
 
 ## Clientes
 

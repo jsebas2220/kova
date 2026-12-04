@@ -1,0 +1,2 @@
+Copia aquí hasta 6 fotos para la sección "KOVA en tu día a día" de la página de inicio.
+Se ordenan por nombre (1.jpg, 2.jpg...) y se recortan cuadradas automáticamente.

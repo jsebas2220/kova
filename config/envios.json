@@ -1,0 +1,5 @@
+{
+  "_ayuda": "Tarifas de envío y transportadoras. Mientras no haya tarifa para un destino, el checkout muestra 'Envío por confirmar' y el mensajeEnvioSinTarifa de tienda.json. ciudad vacía = aplica a todo el departamento. Ver ejemplos y reglas en config/LEEME.txt.",
+  "tarifas": [],
+  "transportadoras": []
+}

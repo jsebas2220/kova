@@ -1,19 +1,17 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { Download, Plus, RotateCcw, Trash2, Upload } from "lucide-react";
+import { Download, RotateCcw, Upload } from "lucide-react";
 import { useShop } from "@/lib/store/shop";
-import { formatDate, uid } from "@/lib/format";
+import { formatDate } from "@/lib/format";
 import { waGeneral, waLink } from "@/lib/whatsapp";
-import { CONTACT } from "@/lib/config/contact";
-import { PageHeader, Panel, Toggle } from "@/components/admin/ui";
-import { ImageList } from "@/components/admin/ImageInput";
+import { CONTACT } from "@/lib/config/tienda";
+import { FileNote, PageHeader, Panel } from "@/components/admin/ui";
 
 export default function SettingsAdmin() {
   const settings = useShop((s) => s.settings);
   const subscribers = useShop((s) => s.subscribers);
-  const { updateSettings, resetDemo } = useShop.getState();
-  const [newAnn, setNewAnn] = useState("");
+  const { resetDemo } = useShop.getState();
   const fileRef = useRef<HTMLInputElement>(null);
   const [backupMsg, setBackupMsg] = useState("");
 
@@ -54,60 +52,46 @@ export default function SettingsAdmin() {
         <Panel title="WhatsApp y redes sociales">
           <ContactTable />
           {test && <a href={test} target="_blank" rel="noopener noreferrer" className="mt-3 inline-block text-xs underline">Probar enlace de WhatsApp</a>}
-          <div className="mt-4 rounded-lg bg-amber-50 p-3 text-xs text-amber-900">
-            <p className="font-semibold">¿Cómo se cambian?</p>
-            <p className="mt-1">
-              Edita el archivo <code className="font-mono">web/config/tienda.json</code> (celular de 10 dígitos, con o sin 57; enlaces completos
-              con https://), guárdalo y súbelo a GitHub. Render actualiza la tienda para todos los visitantes.
-            </p>
-            <p className="mt-1">
-              No se editan aquí porque la tienda aún no tiene base de datos: un cambio hecho en este panel solo se vería en este navegador.
-            </p>
-          </div>
+          <FileNote file="tienda.json">
+            No se editan aquí porque la tienda aún no tiene base de datos: un cambio hecho en este panel solo se vería en este navegador.
+          </FileNote>
         </Panel>
 
         <Panel title="Barra de anuncios (rotativa)">
-          <ul className="space-y-2">
-            {settings.announcements.map((a) => (
-              <li key={a.id} className="flex items-center gap-2">
-                <Toggle checked={a.active} onChange={(v) => updateSettings({ announcements: settings.announcements.map((x) => (x.id === a.id ? { ...x, active: v } : x)) })} />
-                <input className="input py-1.5" value={a.text} onChange={(e) => updateSettings({ announcements: settings.announcements.map((x) => (x.id === a.id ? { ...x, text: e.target.value } : x)) })} />
-                <button onClick={() => updateSettings({ announcements: settings.announcements.filter((x) => x.id !== a.id) })} className="rounded p-2 text-red-600 hover:bg-red-50" aria-label="Eliminar"><Trash2 className="h-4 w-4" /></button>
-              </li>
-            ))}
-          </ul>
-          <form
-            className="mt-3 flex gap-2"
-            onSubmit={(e) => {
-              e.preventDefault();
-              if (!newAnn.trim()) return;
-              updateSettings({ announcements: [...settings.announcements, { id: uid("a_"), text: newAnn.trim(), active: true }] });
-              setNewAnn("");
-            }}
-          >
-            <input className="input" placeholder="Nuevo mensaje" value={newAnn} onChange={(e) => setNewAnn(e.target.value)} />
-            <button className="btn-outline px-4 py-2"><Plus className="h-4 w-4" /></button>
-          </form>
+          {settings.announcements.length === 0 ? (
+            <p className="text-sm text-neutral-500">Sin anuncios: la barra superior no se muestra.</p>
+          ) : (
+            <ol className="list-decimal space-y-1.5 pl-5 text-sm">
+              {settings.announcements.map((a) => <li key={a.id}>{a.text}</li>)}
+            </ol>
+          )}
+          <FileNote file="tienda.json">Lista &quot;anuncios&quot;. Para quitar uno, bórralo de la lista.</FileNote>
         </Panel>
 
         <Panel title="Instagram: fotos de la página de inicio">
-          <p className="label">Fotos de la sección “KOVA en tu día a día” (hasta 6)</p>
-          <ImageList value={settings.instagramImages} onChange={(v) => updateSettings({ instagramImages: v })} max={6} maxSize={800} />
-          <p className="mt-2 text-xs text-neutral-500">Para mostrar publicaciones reales automáticamente se requiere la API oficial de Instagram (Meta) en el backend.</p>
+          {settings.instagramImages.length === 0 ? (
+            <p className="text-sm text-neutral-500">Sin fotos: la sección muestra imágenes genéricas.</p>
+          ) : (
+            <div className="grid grid-cols-6 gap-2">
+              {settings.instagramImages.map((src) => (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img key={src} src={src} alt="" className="aspect-square w-full rounded object-cover" />
+              ))}
+            </div>
+          )}
+          <div className="mt-4 rounded-lg bg-amber-50 p-3 text-xs text-amber-900">
+            <span className="font-semibold">Se cambian copiando hasta 6 fotos en </span>
+            <code className="font-mono">web/public/instagram/</code> (se ordenan por nombre y se recortan cuadradas solas). Luego súbelas a GitHub.
+          </div>
         </Panel>
 
-        <Panel title="Checkout e inventario">
-          <div className="space-y-4">
-            <Toggle checked={settings.requireDocument} onChange={(v) => updateSettings({ requireDocument: v })} label="Solicitar número de documento en el checkout" />
-            <div>
-              <label className="label">Umbral de inventario bajo (unidades)</label>
-              <input type="number" min={0} className="input w-32" value={settings.lowStockThreshold} onChange={(e) => updateSettings({ lowStockThreshold: Math.max(0, Number(e.target.value) || 0) })} />
-            </div>
-            <div>
-              <label className="label">Correo de contacto (pie de página)</label>
-              <input type="email" className="input" value={settings.email} onChange={(e) => updateSettings({ email: e.target.value })} />
-            </div>
-          </div>
+        <Panel title="Checkout, inventario y contacto">
+          <ul className="divide-y divide-neutral-100 text-sm">
+            <li className="flex justify-between gap-3 py-2"><span>Pedir número de documento al comprar</span><span className="font-medium">{settings.requireDocument ? "Sí" : "No"}</span></li>
+            <li className="flex justify-between gap-3 py-2"><span>Aviso de inventario bajo desde</span><span className="font-medium">{settings.lowStockThreshold} unidades</span></li>
+            <li className="flex justify-between gap-3 py-2"><span>Correo de contacto (pie de página)</span><span className="font-medium">{settings.email || <span className="text-xs font-normal text-neutral-400">Sin configurar</span>}</span></li>
+          </ul>
+          <FileNote file="tienda.json">Campos &quot;pedirDocumentoEnCheckout&quot;, &quot;inventarioBajo&quot; y &quot;correo&quot;.</FileNote>
         </Panel>
 
         <Panel title={`Suscriptores del boletín (${subscribers.length})`}>

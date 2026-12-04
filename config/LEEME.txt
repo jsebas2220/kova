@@ -1,0 +1,42 @@
+CONFIGURACIÓN DE LA TIENDA KOVA
+===============================
+
+Estos archivos definen lo que ven TODOS los visitantes. Después de editar:
+  - En tu computador con "npm run dev" encendido: recarga la página.
+  - Para publicarlo en Render: git add -A ; git commit -m "..." ; git push
+Si un archivo tiene un error de formato, la tienda no compila: revisa comas y comillas
+(puedes validarlo pegándolo en https://jsonlint.com).
+
+tienda.json
+  whatsapp                   Celular: "3001234567", "300 123 4567" o "+57 300 123 4567". "" = sin botón.
+  instagramUsuario           Ej. "@kova.360"
+  instagram, facebook, x     Enlace completo con https://. "" = no se muestra.
+  correo                     Correo de contacto del pie de página. "" = no se muestra.
+  anuncios                   Mensajes de la barra superior (rotan). Para quitar uno, bórralo de la lista.
+  pedirDocumentoEnCheckout   true / false: pide número de documento al comprar.
+  inventarioBajo             Desde cuántas unidades se avisa "¡Últimas unidades!".
+  mensajeEnvioSinTarifa      Texto del checkout cuando el destino no tiene tarifa.
+
+banners.json
+  principales    Carrusel grande del inicio. Imágenes: escritorio 2400x1200, celular 1080x1600.
+  promocionales  Bloques más pequeños debajo. Imagen 1200x1200 aprox.
+  Cada banner: titulo, subtitulo, imagenEscritorio, imagenCelular, boton1 y boton2 {texto, enlace}, visible.
+  Las imágenes se copian en public/banners/ y se escriben así: "/banners/hero-1.jpg".
+  El enlace de un botón puede ser una página de la tienda ("/tienda/calzado") o un producto ("/producto/cat-corte-medio").
+
+envios.json
+  tarifas: una por departamento, o por ciudad para precios especiales. Ejemplo:
+    "tarifas": [
+      { "departamento": "Antioquia", "ciudad": "Medellín", "precio": 12000, "dias": "1 a 2 días hábiles", "transportadora": "Interrapidísimo" },
+      { "departamento": "Antioquia", "ciudad": "", "precio": 15000, "dias": "2 a 4 días hábiles", "transportadora": "Interrapidísimo" },
+      { "departamento": "Bogotá D.C.", "ciudad": "", "precio": 14000, "dias": "2 a 3 días hábiles", "transportadora": "Servientrega" }
+    ]
+    Primero se busca la ciudad exacta; si no hay, la tarifa del departamento (ciudad ""). Precio en pesos sin puntos.
+    El nombre del departamento debe ser el oficial (el panel admin avisa si no lo reconoce).
+  transportadoras: para el enlace de rastreo que se envía al cliente. {guia} se reemplaza por el número de guía. Ejemplo:
+    "transportadoras": [
+      { "nombre": "Servientrega", "rastreo": "https://www.servientrega.com/wps/portal/rastreo-envio?guia={guia}" }
+    ]
+
+FOTOS DE INSTAGRAM (sección "KOVA en tu día a día" del inicio)
+  Copia hasta 6 fotos en public/instagram/ (se ordenan por nombre). Se recortan cuadradas solas.

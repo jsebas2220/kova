@@ -25,6 +25,9 @@ const ROOT = join(CWD, "public", "productos");
 const WEB = join(CWD, "public", "productos-web");
 const OUT_DIR = join(CWD, "src", "lib", "generated");
 const OUT = join(OUT_DIR, "product-images.json");
+// Fotos de la sección "KOVA en tu día a día" (Instagram) del inicio
+const IG_ROOT = join(CWD, "public", "instagram");
+const IG_OUT = join(OUT_DIR, "instagram.json");
 const EXT = new Set([".jpg", ".jpeg", ".png", ".webp", ".avif"]);
 const W = 1080;
 const H = 1350;
@@ -280,6 +283,30 @@ export async function sync({ quiet = false } = {}) {
     }
   }
 
+  // fotos de Instagram: cuadradas 1080x1080
+  const igImages = [];
+  const igFiles = isDir(IG_ROOT) ? readdirSync(IG_ROOT).filter((f) => EXT.has(extname(f).toLowerCase())).sort(natural).slice(0, 6) : [];
+  if (igFiles.length) mkdirSync(join(WEB, "instagram"), { recursive: true });
+  for (const [i, f] of igFiles.entries()) {
+    const src = join(IG_ROOT, f);
+    const st = statSync(src);
+    const key = `instagram/${f}|${Math.round(st.mtimeMs)}|${st.size}`;
+    const out = join(WEB, "instagram", `${String(i + 1).padStart(2, "0")}-${createHash("sha1").update(key).digest("hex").slice(0, 8)}.webp`);
+    expected.add(out);
+    if (!existsSync(out) || cache[out] !== key) {
+      try {
+        await sharp(src).rotate().resize(1080, 1080, { fit: "cover", position: "attention" }).webp({ quality: 82 }).toFile(out);
+        cache[out] = key;
+      } catch (e) {
+        warnings.push(`instagram/${f}: no se pudo procesar (${e.message}).`);
+        continue;
+      }
+    }
+    igImages.push("/" + relative(join(CWD, "public"), out).split(sep).map(encodeURIComponent).join("/"));
+  }
+  const igJson = JSON.stringify(igImages, null, 2) + "\n";
+  if (!existsSync(IG_OUT) || readFileSync(IG_OUT, "utf8") !== igJson) writeFileSync(IG_OUT, igJson);
+
   // borra fotos optimizadas que ya no corresponden a ninguna original
   for (const f of listFiles(WEB)) if (!expected.has(f) && f !== CACHE) rmSync(f);
   for (const k of Object.keys(cache)) if (!expected.has(k)) delete cache[k];
@@ -295,7 +322,7 @@ export async function sync({ quiet = false } = {}) {
   mkdirSync(OUT_DIR, { recursive: true });
   const json = JSON.stringify(manifest, null, 2) + "\n";
   if (!existsSync(OUT) || readFileSync(OUT, "utf8") !== json) writeFileSync(OUT, json);
-  if (!quiet || warnings.length) console.log(`[catálogo] ${Object.keys(manifest).length} carpetas, ${products} productos publicados, ${photos} fotos`);
+  if (!quiet || warnings.length) console.log(`[catálogo] ${Object.keys(manifest).length} carpetas, ${products} productos publicados, ${photos} fotos · ${igImages.length} fotos de Instagram`);
   for (const n of notes) console.log(`[catálogo] ${n}`);
   for (const w of warnings) console.warn(`[catálogo] ${w}`);
 
@@ -329,6 +356,8 @@ export function watchCatalog() {
     }, 800);
   };
   watch(ROOT, { recursive: true }, run);
+  if (!isDir(IG_ROOT)) mkdirSync(IG_ROOT, { recursive: true });
+  watch(IG_ROOT, { recursive: true }, run);
   console.log("[catálogo] vigilando public/productos: los cambios se aplican solos");
 }
 

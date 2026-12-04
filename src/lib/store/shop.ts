@@ -15,7 +15,7 @@
 // ============================================================================
 
 import { create } from "zustand";
-import { CONTACT_KEYS } from "../config/contact";
+import { FILE_SETTING_KEYS } from "../config/tienda";
 import { createJSONStorage, persist } from "zustand/middleware";
 import type {
   Banner,
@@ -360,9 +360,17 @@ export const useShop = create<ShopState>()(
           const others = p.products.filter((x) => x.source !== "carpeta" && !folder.some((fp) => fp.id === x.id));
           products = [...fromFolders, ...others];
         }
-        // WhatsApp y redes siempre vienen de config/tienda.json, no de lo guardado en el navegador.
-        const contact = Object.fromEntries(CONTACT_KEYS.map((k) => [k, current.settings[k]]));
-        return { ...current, ...p, products, settings: { ...current.settings, ...(p.settings ?? {}), ...contact } };
+        // Configuración, banners y envíos siempre vienen de config/*.json, no de lo guardado en el navegador.
+        const fromFile = Object.fromEntries(FILE_SETTING_KEYS.map((k) => [k, current.settings[k]]));
+        return {
+          ...current,
+          ...p,
+          products,
+          settings: { ...current.settings, ...(p.settings ?? {}), ...fromFile },
+          banners: current.banners,
+          shippingRates: current.shippingRates,
+          carriers: current.carriers,
+        };
       },
       partialize: (s) => ({
         products: s.products,
